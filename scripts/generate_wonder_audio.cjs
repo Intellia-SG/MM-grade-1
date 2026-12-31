@@ -1,9 +1,13 @@
-require('dotenv').config();
 const fs = require('fs');
 const path = require('path');
 const axios = require('axios');
+require('dotenv').config({ path: path.join(__dirname, '../.env.local') });
 
 const API_KEY = process.env.ELEVENLABS_API_KEY;
+if (!API_KEY) {
+  console.error('Missing ELEVENLABS_API_KEY. Add it to .env.local.');
+  process.exit(1);
+}
 const VOICE_ID = 'Xb7hH8MSUJpSbSDYk0k2'; // Alice
 const MODEL_ID = 'eleven_multilingual_v2';
 const OUTPUT_DIR = path.join(__dirname, '../public/audio');
