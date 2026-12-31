@@ -1,7 +1,13 @@
 const fs = require('fs');
+const path = require('path');
 const https = require('https');
+require('dotenv').config({ path: path.join(__dirname, '.env.local') });
 
-const apiKey = "sk_b93df5c147f0d19c2461b4833ec17e7de0de0e900df2d13a";
+const apiKey = process.env.ELEVENLABS_API_KEY;
+if (!apiKey) {
+    console.error('Missing ELEVENLABS_API_KEY. Add it to .env.local.');
+    process.exit(1);
+}
 
 const options = {
     hostname: 'api.elevenlabs.io',

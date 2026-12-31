@@ -223,12 +223,27 @@ function Station5_ZeroPower({ roundIdx, onNext, audioEnabled }) {
   return (
     <div style={{ textAlign: 'center' }}>
       <h3 style={{ color: 'white', marginBottom: '2rem' }}>Zero Power: {num} + 0</h3>
-      <div style={{ display: 'flex', justifyContent: 'center', gap: '2rem', marginBottom: '2rem' }}>
-        <motion.div animate={combined ? { x: 100, opacity: 0 } : {}} style={{ width: '120px', height: '120px', background: 'rgba(255,255,255,0.1)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '3rem', border: '2px solid var(--blue)', borderRadius: '10px' }}>
-          📦<span style={{fontSize:'1rem'}}>{num}</span>
+      <div style={{ display: 'flex', justifyContent: 'center', alignItems: 'center', gap: '32px', marginBottom: '2rem' }}>
+        <motion.div
+          animate={combined ? { x: 112, scale: 1.2 } : { x: 0, scale: 1 }}
+          transition={{ duration: 0.5 }}
+          style={{ width: '120px', height: '120px', background: 'rgba(255,255,255,0.1)', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', lineHeight: 1.1, color: 'white', fontWeight: 'bold', border: '2px solid var(--blue-bright)', borderRadius: '10px', zIndex: 2 }}
+        >
+          <span style={{ fontSize: '2.2rem' }}>📦</span>
+          <span style={{ fontSize: '2.2rem' }}>{num}</span>
         </motion.div>
-        <span style={{ fontSize: '3rem', color: 'white' }}>+</span>
-        <motion.div animate={combined ? { x: -100, scale: 1.2 } : {}} style={{ width: '120px', height: '120px', background: 'rgba(255,255,255,0.1)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '3rem', border: '2px dashed gray', borderRadius: '10px' }}>
+        <motion.span
+          animate={combined ? { opacity: 0, scale: 0.5 } : { opacity: 1, scale: 1 }}
+          transition={{ duration: 0.3 }}
+          style={{ width: '40px', textAlign: 'center', fontSize: '3rem', color: 'white' }}
+        >
+          +
+        </motion.span>
+        <motion.div
+          animate={combined ? { x: -112, opacity: 0, scale: 0.5 } : { x: 0, opacity: 1, scale: 1 }}
+          transition={{ duration: 0.5 }}
+          style={{ width: '120px', height: '120px', background: 'rgba(255,255,255,0.1)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '3rem', color: 'white', border: '2px dashed gray', borderRadius: '10px' }}
+        >
           0
         </motion.div>
       </div>
